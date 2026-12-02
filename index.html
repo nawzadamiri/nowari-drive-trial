@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-C4LraY8y.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-DcEigG20.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -34,10 +34,8 @@
     <link rel="apple-touch-icon" href="icon.svg" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8553d'/%3E%3Cpath d='M18 46V18h6l16 18V18h6v28h-6L24 28v18z' fill='%23f3ead6'/%3E%3C/svg%3E">
     <title>Trial · Nowari Drive</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@500;650;750&display=swap" />
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-DGaTfGIV.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-B1GTpalz.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -102,6 +100,10 @@
         <div class="loader"><i id="bar"></i></div>
         <p id="status" class="status" role="status">Fetching the city…</p>
         <button id="bootRetry" hidden>Try again</button>
+        <div class="start-settings" role="group" aria-label="Settings">
+          <button id="startQuality" class="start-setting">Graphics: High</button>
+          <button id="startSound" class="start-setting">Sound: On</button>
+        </div>
         <div class="start-choice" role="group" aria-label="Play or explore">
           <button id="playStart" class="mode-card journey big" disabled><b>Play</b><span>Tampere starts in pencil. Drive, walk and fly to paint it in, collect stamps, take jobs and races, and open new ways to play.</span><i id="journeyCount"></i></button>
           <button id="exploreStart" class="mode-card explore big" disabled><b>Explore</b><span>The whole city in colour, to look places up: any address, building or area, road works, or the city by age, use or height. Nothing here counts.</span></button>
@@ -124,7 +126,7 @@
           <button id="smashStart" class="mode-card unlockable" disabled><b>Smash</b><span>Ninety seconds to knock over the real street’s benches, bins, signs and stops. They spring back after.</span><i class="lock"></i></button>
         </div>
         <p class="keys-short"><b>W A S D</b> or <b>arrows</b> to move · <b>P</b> pauses and lists every key</p>
-        <p class="credit">Map data © OpenStreetMap contributors (ODbL) · Elevation and aerial photos © National Land Survey of Finland (CC BY 4.0) · Building data and 3D city model © City of Tampere · Signs, lights and stops © Fintraffic / Väylävirasto, Digiroad (CC BY 4.0) · Lake levels © Finnish Environment Institute, SYKE (CC BY 4.0) · Road works © Fintraffic / Digitraffic (CC BY 4.0) · <span id="version"></span></p>
+        <p class="credit">Map data © OpenStreetMap contributors (ODbL) · Elevation and aerial photos © National Land Survey of Finland (CC BY 4.0) · Building data and 3D city model © City of Tampere · Signs, lights and stops © Fintraffic / Väylävirasto, Digiroad (CC BY 4.0) · Lake levels © Finnish Environment Institute, SYKE (CC BY 4.0) · Forest stands © Finnish Forest Centre, Suomen metsäkeskus (CC BY 4.0) · Road works © Fintraffic / Digitraffic (CC BY 4.0) · <span id="version"></span></p>
       </div>
     </section>
 
