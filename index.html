@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-Cdfout2Y.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-BGNVflAH.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -35,7 +35,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8553d'/%3E%3Cpath d='M18 46V18h6l16 18V18h6v28h-6L24 28v18z' fill='%23f3ead6'/%3E%3C/svg%3E">
     <title>Trial · Nowari Drive</title>
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-B1GTpalz.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-DB3cVav0.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -63,7 +63,8 @@
 
     <div class="hud dash">
       <canvas id="minimap" aria-label="Minimap"></canvas>
-      <div class="speedo"><b id="speed">0</b><span id="unit">km/h</span></div>
+      <div class="speedo"><b id="speed">0</b><span id="unit">km/h</span>
+        <span id="boostMeter" class="boost-meter" role="meter" aria-label="Boost" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="Boost (hold Shift)"><i></i></span></div>
     </div>
 
     <div class="hud tools">
@@ -77,6 +78,7 @@
       <button id="pauseBtn" title="Pause (P)" aria-label="Pause">❚❚</button>
     </div>
 
+    <div id="boostGlow" class="boost-glow" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div id="stampToast" class="stamp-toast" role="status" aria-live="polite"></div>
 
@@ -88,6 +90,7 @@
       </div>
       <div class="pad right">
         <button data-touch="brake" class="brake" aria-label="Brake / back">Back</button>
+        <button data-touch="boost" class="boost" aria-label="Boost">Boost</button>
         <button data-touch="gas" class="gas" aria-label="Go">Go</button>
       </div>
     </div>
@@ -103,6 +106,7 @@
         <div class="start-settings" role="group" aria-label="Settings">
           <button id="startQuality" class="start-setting">Graphics: High</button>
           <button id="startSound" class="start-setting">Sound: On</button>
+          <button id="startCar" class="start-setting">Car: Estate · 80 km/h</button>
         </div>
         <div class="start-choice" role="group" aria-label="Play or explore">
           <button id="playStart" class="mode-card journey big" disabled><b>Play</b><span>Tampere starts in pencil. Drive, walk and fly to paint it in, collect stamps, take jobs and races, and open new ways to play.</span><i id="journeyCount"></i></button>
@@ -139,7 +143,7 @@
           <dl class="keys">
             <dt>W A S D / arrows</dt><dd>Move and turn</dd>
             <dt>1 · 2 · 3</dt><dd>Car · Walk · Drone</dd>
-            <dt>Space / Shift</dt><dd>Handbrake · run · climb / descend</dd>
+            <dt>Space / Shift</dt><dd>Handbrake · boost (car) · run · climb / descend</dd>
             <dt>B · J · N · F</dt><dd>3D map · passport · next place · postcard</dd>
             <dt>K</dt><dd>Cruise control (car)</dd>
             <dt>L</dt><dd>Copy a link to this spot (to report what looks wrong)</dd>
@@ -158,6 +162,7 @@
         <button id="weatherBtn">Weather</button>
         <button id="soundBtn">Sound</button>
         <button id="lifeBtn">Traffic &amp; people</button>
+        <button id="carBtn">Car</button>
         <button id="paintBtn">Car colour</button>
         <button id="colourBtn">Colours</button>
         <button id="quality">Graphics</button>
