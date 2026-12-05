@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-Be1hGSUG.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-mzniFSRj.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -35,7 +35,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8553d'/%3E%3Cpath d='M18 46V18h6l16 18V18h6v28h-6L24 28v18z' fill='%23f3ead6'/%3E%3C/svg%3E">
     <title>Trial · Nowari Drive</title>
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-CmG6pkdm.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-DOeiHgEU.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -43,6 +43,10 @@
     <header class="hud top">
       <div class="brand">Nowari <span>Trial</span></div>
       <div id="street" class="street empty"></div>
+      <div id="performance" class="performance" role="group" aria-label="Game performance" hidden>
+        <span id="performanceValue"></span>
+        <canvas id="performanceGraph" width="160" height="28" aria-label="Recent frame intervals in milliseconds"></canvas>
+      </div>
     </header>
 
     <nav class="hud modes" aria-label="Way to travel">
@@ -138,6 +142,24 @@
       <div class="card small">
         <h2>Paused</h2>
         <button id="resume" class="primary">Keep exploring</button>
+        <details class="display-settings">
+          <summary>Graphics &amp; performance</summary>
+          <label for="graphicsPreset">Graphics preset</label>
+          <select id="graphicsPreset">
+            <option value="" disabled hidden>Custom</option>
+            <option value="cooler">Cooler</option>
+            <option value="balanced">Balanced</option>
+            <option value="sharper">Sharper</option>
+          </select>
+          <button id="quality">Effects</button>
+          <label for="frameLimit">Frame limit</label>
+          <select id="frameLimit">
+            <option value="" disabled hidden></option>
+            <option value="60">60 FPS</option>
+            <option value="30">30 FPS</option>
+          </select>
+          <label class="show-performance"><input id="showPerformance" type="checkbox"> Show performance</label>
+        </details>
         <details class="keys-all">
           <summary>Keys</summary>
           <dl class="keys">
@@ -165,7 +187,6 @@
         <button id="carBtn">Car</button>
         <button id="paintBtn">Car colour</button>
         <button id="colourBtn">Colours</button>
-        <button id="quality">Graphics</button>
       </div>
     </section>
 
