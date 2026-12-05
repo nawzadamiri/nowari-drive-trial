@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-azCPGqrj.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-C7Lv7dBD.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -33,9 +33,9 @@
     <meta name="description" content="Drive, walk and fly through a painted Tampere built from the city's real data: its 3D buildings, streets, trees and lamps." />
     <link rel="apple-touch-icon" href="halki-app-icon-180.png" />
     <link rel="icon" href="halki-favicon.svg" type="image/svg+xml" />
-    <title>Trial · Halki</title>
+    <title>Trial · Tampere · Halki &amp; Kortteli</title>
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-Ck-VbAzt.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-Q9poG7lg.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -91,15 +91,15 @@
       <div class="card intro-card">
         <div class="intro-art" aria-hidden="true"></div>
         <div class="intro-content">
-          <p class="eyebrow">Tampere, Finland</p>
-          <h1 class="intro-logo"><img src="halki-logo.svg" width="258" height="100" alt="Halki" /><em>Trial</em></h1>
+          <p class="eyebrow">Finland</p>
+          <h1 class="intro-title">Tampere <em>Trial</em></h1>
           <p class="lede">A test version of central Tampere. Nothing you do here is kept. <a href="https://nawzadamiri.github.io/nowari-drive/">Open the live game</a>.</p>
           <div class="loader"><i id="bar"></i></div>
           <p id="status" class="status" role="status">Fetching the city…</p>
           <button id="bootRetry" hidden>Try again</button>
           <div class="start-choice" role="group" aria-label="Play Halki or explore with Kortteli">
-            <button id="playStart" class="mode-card journey big" disabled><b>Play Halki</b><span>Drive, paint the city and collect passport stamps.</span><i id="journeyCount"></i></button>
-            <button id="exploreStart" class="mode-card explore big" disabled><img class="kortteli-logo" src="kortteli-logo.svg" alt="" /><b>Explore Kortteli</b><span>Find places, inspect buildings and browse city layers.</span></button>
+            <button id="playStart" class="mode-card journey big" disabled><img class="choice-logo" src="halki-logo-white.svg" alt="" /><b>Play Halki</b><span>Drive, paint the city and collect passport stamps.</span><i id="journeyCount"></i></button>
+            <button id="exploreStart" class="mode-card explore big" disabled><img class="choice-logo" src="kortteli-logo.svg" alt="" /><b>Explore Kortteli</b><span>Find places, inspect buildings and browse city layers.</span></button>
           </div>
           <div class="start-modes" role="group" aria-label="Ways to play">
             <button id="playBack" class="start-back" disabled>‹ Back</button>
