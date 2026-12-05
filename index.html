@@ -24,18 +24,18 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-hfaAiqJ5.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-NqKelLNT.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f3e6d0" />
     <meta name="description" content="Drive, walk and fly through a painted Tampere built from the city's real data: its 3D buildings, streets, trees and lamps." />
-    <link rel="apple-touch-icon" href="icon.svg" />
-    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="halki-app-icon-180.png" />
+    <link rel="icon" href="halki-favicon.svg" type="image/svg+xml" />
     <title>Trial · Halki</title>
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-Bipc4rKJ.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-B6DCI7u0.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -92,14 +92,14 @@
         <div class="intro-art" aria-hidden="true"></div>
         <div class="intro-content">
           <p class="eyebrow">Tampere, Finland</p>
-          <h1>Halki <em>Trial</em></h1>
+          <h1 class="intro-logo"><img src="halki-logo.svg" width="258" height="100" alt="Halki" /><em>Trial</em></h1>
           <p class="lede">A test version of central Tampere. Nothing you do here is kept. <a href="https://nawzadamiri.github.io/nowari-drive/">Open the live game</a>.</p>
           <div class="loader"><i id="bar"></i></div>
           <p id="status" class="status" role="status">Fetching the city…</p>
           <button id="bootRetry" hidden>Try again</button>
-          <div class="start-choice" role="group" aria-label="Play or open Cortele">
-            <button id="playStart" class="mode-card journey big" disabled><b>Play</b><span>Paint the city as you go, collect stamps and find new ways to play.</span><i id="journeyCount"></i></button>
-            <button id="exploreStart" class="mode-card explore big" disabled><b>Cortele</b><span>Explore the city in 3D. Search for addresses and browse map layers.</span></button>
+          <div class="start-choice" role="group" aria-label="Play Halki or explore with Cortetti">
+            <button id="playStart" class="mode-card journey big" disabled><b>Halki</b><span>Play in Tampere, paint the city as you go and collect stamps.</span><i id="journeyCount"></i></button>
+            <button id="exploreStart" class="mode-card explore big" disabled><b>Cortetti</b><span>Explore the city in 3D. Search for addresses and browse map layers.</span></button>
           </div>
           <div class="start-modes" role="group" aria-label="Ways to play">
             <button id="playBack" class="start-back" disabled>‹ Back</button>
