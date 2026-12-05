@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-EFi_yUHn.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-BFIt_x8j.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -35,7 +35,7 @@
     <link rel="icon" href="halki-favicon.svg" type="image/svg+xml" />
     <title>Trial · Tampere · Halki &amp; Kortteli</title>
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-Q9poG7lg.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-AbsRfmuL.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -72,6 +72,7 @@
 
     <div id="boostGlow" class="boost-glow" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="roadLoading" class="hud road-loading" role="status" hidden>Loading the next area…</div>
     <div id="stampToast" class="stamp-toast" role="status" aria-live="polite"></div>
 
     <div id="touch" class="touch">
@@ -103,7 +104,7 @@
           </div>
           <div class="start-modes" role="group" aria-label="Ways to play">
             <button id="playBack" class="start-back" disabled>‹ Back</button>
-            <button id="start" class="mode-card journey" disabled><b>Journey</b><span>Explore Tampere in pencil, paint the city as you travel and collect passport stamps at real places.</span></button>
+            <button id="start" class="mode-card journey" disabled><b>Journey</b><span>Bring the city sketchbook to life with watercolour and collect passport stamps as you travel.</span></button>
             <button id="shortOuting" class="mode-card outing" aria-label="First outing to Tampere Cathedral" disabled hidden><b>First outing</b></button>
             <button id="hervantaOuting" class="mode-card outing" aria-label="Hervanta outing to Hervanta Church" disabled hidden><b>Hervanta outing</b></button>
             <div class="map-search start-at">
