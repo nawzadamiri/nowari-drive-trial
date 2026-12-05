@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-mzniFSRj.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-DGhc5Dux.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -35,7 +35,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8553d'/%3E%3Cpath d='M18 46V18h6l16 18V18h6v28h-6L24 28v18z' fill='%23f3ead6'/%3E%3C/svg%3E">
     <title>Trial · Nowari Drive</title>
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-DOeiHgEU.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-DSnkxcDd.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -45,6 +45,7 @@
       <div id="street" class="street empty"></div>
       <div id="performance" class="performance" role="group" aria-label="Game performance" hidden>
         <span id="performanceValue"></span>
+        <span id="performanceResolution"></span>
         <canvas id="performanceGraph" width="160" height="28" aria-label="Recent frame intervals in milliseconds"></canvas>
       </div>
     </header>
@@ -149,6 +150,7 @@
             <option value="" disabled hidden>Custom</option>
             <option value="cooler">Cooler</option>
             <option value="balanced">Balanced</option>
+            <option value="sharp-light">Sharp · Light effects</option>
             <option value="sharper">Sharper</option>
           </select>
           <button id="quality">Effects</button>
