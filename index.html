@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-DJdkmbM2.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-BsmtaZeG.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -69,7 +69,7 @@
     <div class="hud dash">
       <canvas id="minimap" aria-label="Minimap"></canvas>
       <div class="speedo"><b id="speed">0</b><span id="unit">km/h</span>
-        <span id="boostMeter" class="boost-meter" role="meter" aria-label="Boost" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="Boost (hold Shift)"><i></i></span></div>
+        <span id="boostMeter" class="boost-meter" role="meter" aria-label="Boost" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="Drift to charge boost. Hold Shift to use it."><i></i></span></div>
     </div>
 
     <div class="hud tools">
@@ -167,7 +167,7 @@
           <dl class="keys">
             <dt>W A S D / arrows</dt><dd>Move and turn</dd>
             <dt>1 · 2 · 3</dt><dd>Car · Walk · Drone</dd>
-            <dt>Space / Shift</dt><dd>Handbrake · boost (car) · run · climb / descend</dd>
+            <dt>Space / Shift</dt><dd>Handbrake (tap while turning to drift and charge boost) / boost · run · climb / descend</dd>
             <dt>B · J · N · F</dt><dd>3D map · passport · next place · postcard</dd>
             <dt>K</dt><dd>Cruise control (car)</dd>
             <dt>L</dt><dd>Copy a link to this spot (to report what looks wrong)</dd>
