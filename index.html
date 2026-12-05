@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-DXqnvT8U.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-azCPGqrj.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -35,7 +35,7 @@
     <link rel="icon" href="halki-favicon.svg" type="image/svg+xml" />
     <title>Trial · Halki</title>
     
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-B6DCI7u0.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-Ck-VbAzt.css">
   </head>
   <body data-mode="car">
     <div id="view"></div>
@@ -97,9 +97,9 @@
           <div class="loader"><i id="bar"></i></div>
           <p id="status" class="status" role="status">Fetching the city…</p>
           <button id="bootRetry" hidden>Try again</button>
-          <div class="start-choice" role="group" aria-label="Play Halki or explore with Cortetti">
-            <button id="playStart" class="mode-card journey big" disabled><b>Halki</b><span>Play in Tampere, paint the city as you go and collect stamps.</span><i id="journeyCount"></i></button>
-            <button id="exploreStart" class="mode-card explore big" disabled><b>Cortetti</b><span>Explore the city in 3D. Search for addresses and browse map layers.</span></button>
+          <div class="start-choice" role="group" aria-label="Play Halki or explore with Kortteli">
+            <button id="playStart" class="mode-card journey big" disabled><b>Play Halki</b><span>Drive, paint the city and collect passport stamps.</span><i id="journeyCount"></i></button>
+            <button id="exploreStart" class="mode-card explore big" disabled><img class="kortteli-logo" src="kortteli-logo.svg" alt="" /><b>Explore Kortteli</b><span>Find places, inspect buildings and browse city layers.</span></button>
           </div>
           <div class="start-modes" role="group" aria-label="Ways to play">
             <button id="playBack" class="start-back" disabled>‹ Back</button>
@@ -236,6 +236,7 @@
           <div class="map-actions">
             <button id="mapKind" class="quiet">Sketchbook</button>
             <button id="mapClose">Close</button>
+            <button id="mapHome" hidden>Main menu</button>
           </div>
         </div>
         <div class="map-explore">
@@ -243,15 +244,18 @@
             <input id="mapSearch" type="search" placeholder="Search places, buildings, streets" autocomplete="off" aria-label="Search the map" />
             <ul id="mapResults" class="map-results" role="listbox" aria-label="Search results"></ul>
           </div>
-          <div id="mapLayers" class="map-layers" role="group" aria-label="Colour the buildings by">
-            <button data-layer="look" aria-pressed="true">As it looks</button>
-            <button data-layer="age" aria-pressed="false">Age</button>
-            <button data-layer="use" aria-pressed="false">Use</button>
-            <button data-layer="height" aria-pressed="false">Height</button>
-            <button data-layer="trees" aria-pressed="false">Trees</button>
-            <button data-layer="transport" aria-pressed="false">Transport</button>
-            <button data-layer="roadworks" aria-pressed="false">Road works</button>
-          </div>
+          <details id="layerPicker" class="layer-picker">
+            <summary><span>Layers</span><strong id="activeLayer">As it looks</strong></summary>
+            <div id="mapLayers" class="map-layers" role="group" aria-label="Map layers">
+              <button data-layer="look" aria-pressed="true">As it looks</button>
+              <button data-layer="age" aria-pressed="false">Age</button>
+              <button data-layer="use" aria-pressed="false">Use</button>
+              <button data-layer="height" aria-pressed="false">Height</button>
+              <button data-layer="trees" aria-pressed="false">Trees</button>
+              <button data-layer="transport" aria-pressed="false">Transport</button>
+              <button data-layer="roadworks" aria-pressed="false">Road works</button>
+            </div>
+          </details>
           <div id="mapLegend" class="map-legend" aria-live="polite"></div>
         </div>
         <div id="mapCard" class="map-card" hidden>
