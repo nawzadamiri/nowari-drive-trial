@@ -20,25 +20,25 @@
     apart = window.localStorage === own && localStorage.getItem('nowari.explored.v1') === null && !('serviceWorker' in navigator);
   } catch { /* not apart */ }
   if (!apart) {
-    document.addEventListener('DOMContentLoaded', () => { document.body.textContent = 'The trial cannot open in this browser. The live game is at ' + location.origin + '/nowari-drive/'; });
+    document.addEventListener('DOMContentLoaded', () => { document.body.textContent = 'The trial cannot open in this browser. The live game is at https://nawzadamiri.github.io/nowari-drive/'; });
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-CwlvkBqV.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-pvqieNWU.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f3e6d0" />
     <meta name="description" content="Drive, walk and fly through a painted Tampere built from the city's real data: its 3D buildings, streets, trees and lamps." />
-    <link rel="apple-touch-icon" href="../halki-app-icon-180.png" />
-    <link rel="icon" href="../halki-favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/nowari-drive-trial/halki-app-icon-180.png" />
+    <link rel="icon" href="/nowari-drive-trial/halki-favicon.svg" type="image/svg+xml" />
     <title>Trial · Halki · Tampere</title>
     
-    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/shared-CyNn18QX.js">
+    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/shared-Da1fmn07.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/rolldown-runtime-DK3Fl9T5.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/three.core-BF58tRDi.js">
-    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/preload-helper-Ds1Dzcl6.js">
+    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/preload-helper-DTlKRVuI.js">
     <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-BLzbp8kH.css">
   </head>
   <!-- Halki's own entrance to the site: the head above is its own. Its body, and the game's code, are the front page's
@@ -99,16 +99,16 @@
       <div class="card intro-card">
         <div class="intro-art" aria-hidden="true"></div>
         <div class="intro-content">
-          <img class="intro-brand" src="../halki-logo.svg" alt="Halki" width="116" height="45" /><p class="eyebrow">Finland</p>
+          <img class="intro-brand" src="/nowari-drive-trial/halki-logo.svg" alt="Halki" width="116" height="45" /><p class="eyebrow">Finland</p>
           <h1 class="intro-title">Tampere <em>Trial</em></h1>
-          <p class="lede">A test version of Halki in central Tampere. Nothing you do here is kept. <a href="https://nawzadamiri.github.io/nowari-drive/halki/">Open the live Halki</a>.</p>
+          <p class="lede">A test version of Halki in central Tampere. Nothing you do here is kept. <a href="https://nawzadamiri.github.io/nowari-drive/">Open the full map</a>.</p>
           <div class="loader"><i id="bar"></i></div>
           <p id="status" class="status" role="status">Fetching the city…</p>
           <button id="bootRetry" hidden>Try again</button>
           <a id="introHalki" class="halki-link" hidden>Halki <span aria-hidden="true">→</span></a>
           <div class="start-choice" role="group" aria-label="Play Halki or explore with Kortteli">
-            <button id="playStart" class="mode-card journey big" disabled><img class="choice-logo" src="../halki-logo-white.svg" alt="" /><b>Play Halki</b><span>Drive, paint the city and collect passport stamps.</span><i id="journeyCount"></i></button>
-            <button id="exploreStart" class="mode-card explore big" disabled><img class="choice-logo" src="../kortteli-logo-white.svg" alt="" /><b>Explore Kortteli</b><span>Find places, inspect buildings and browse city layers.</span></button>
+            <button id="playStart" class="mode-card journey big" disabled><img class="choice-logo" src="/nowari-drive-trial/halki-logo-white.svg" alt="" /><b>Play Halki</b><span>Drive, paint the city and collect passport stamps.</span><i id="journeyCount"></i></button>
+            <button id="exploreStart" class="mode-card explore big" disabled><img class="choice-logo" src="/nowari-drive-trial/kortteli-logo-white.svg" alt="" /><b>Explore Kortteli</b><span>Find places, inspect buildings and browse city layers.</span></button>
           </div>
           <div class="start-modes" role="group" aria-label="Ways to play">
             <button id="playBack" class="start-back" disabled>‹ Back</button>

@@ -20,11 +20,11 @@
     apart = window.localStorage === own && localStorage.getItem('nowari.explored.v1') === null && !('serviceWorker' in navigator);
   } catch { /* not apart */ }
   if (!apart) {
-    document.addEventListener('DOMContentLoaded', () => { document.body.textContent = 'The trial cannot open in this browser. The live game is at ' + location.origin + '/nowari-drive/'; });
+    document.addEventListener('DOMContentLoaded', () => { document.body.textContent = 'The trial cannot open in this browser. The live game is at https://nawzadamiri.github.io/nowari-drive/'; });
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-CwlvkBqV.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-pvqieNWU.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -35,10 +35,10 @@
     <link rel="icon" href="/nowari-drive-trial/halki-favicon.svg" type="image/svg+xml" />
     <title>Trial · Tampere · Halki &amp; Kortteli</title>
     
-    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/shared-CyNn18QX.js">
+    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/shared-Da1fmn07.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/rolldown-runtime-DK3Fl9T5.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/three.core-BF58tRDi.js">
-    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/preload-helper-Ds1Dzcl6.js">
+    <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/preload-helper-DTlKRVuI.js">
     <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-BLzbp8kH.css">
   </head>
   <body data-mode="car">
