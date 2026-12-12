@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-CXjeIiD4.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-DcR7wLEh.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -39,7 +39,7 @@
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/rolldown-runtime-DK3Fl9T5.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/three.core-BF58tRDi.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/preload-helper-DTlKRVuI.js">
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-BLzbp8kH.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-Ci_HEwgT.css">
   </head>
   <!-- Halki's own entrance to the site: the head above is its own. Its body, and the game's code, are the front page's
        (index.html), put here by vite.config.ts (src/pages.ts ownPage), so the pages never differ in what the game looks
@@ -69,7 +69,9 @@
     <div class="hud dash">
       <canvas id="minimap" aria-label="Minimap"></canvas>
       <div class="speedo"><b id="speed">0</b><span id="unit">km/h</span>
-        <span id="boostMeter" class="boost-meter" role="meter" aria-label="Boost" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="Drift to charge boost. Hold Shift to use it."><i></i></span></div>
+        <span id="boostMeter" class="boost-meter" role="meter" aria-label="Boost" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="Drift to charge boost. Hold Shift to use it."><i></i></span>
+        <span id="cruiseSpeed" hidden></span>
+      </div>
     </div>
 
     <div class="hud tools">
@@ -101,7 +103,7 @@
         <div class="intro-content">
           <img class="intro-brand" src="/nowari-drive-trial/halki-logo.svg" alt="Halki" width="116" height="45" /><p class="eyebrow">Finland</p>
           <h1 class="intro-title">Tampere <em>Trial</em></h1>
-          <p class="lede">A test version of Halki in central Tampere. Nothing you do here is kept. <a href="https://nawzadamiri.github.io/nowari-drive/">Open the full map</a>.</p>
+          <p class="lede">A test version of Halki in central Tampere. Online only. Refreshing clears progress, scores and settings. <a href="https://nawzadamiri.github.io/nowari-drive/">Open the full game on GitHub Pages</a>.</p>
           <div class="loader"><i id="bar"></i></div>
           <p id="status" class="status" role="status">Fetching the city…</p>
           <button id="bootRetry" hidden>Try again</button>
@@ -137,15 +139,16 @@
           </details>
           <p class="keys-short"><b>W A S D</b> or <b>arrows</b> to move · <b>P</b> pauses and lists every key</p>
           <details class="intro-credits"><summary>Map credits · © OpenStreetMap contributors</summary>
+            <p id="mapCoverage" hidden></p>
             <p class="credit">Map data © OpenStreetMap contributors (ODbL) · Elevation and aerial photos © National Land Survey of Finland (CC BY 4.0) · Building data and 3D city model © City of Tampere · <a href="https://data.tampere.fi/data/en_GB/dataset/tampereen-katuosa" target="_blank" rel="noopener noreferrer">Streets © City of Tampere (CC BY 4.0, adapted)</a> · Signs, lights and stops © Fintraffic / Väylävirasto, Digiroad (CC BY 4.0) · Lake levels © Finnish Environment Institute, SYKE (CC BY 4.0) · Forest stands © Finnish Forest Centre, Suomen metsäkeskus (CC BY 4.0) · Road works © Fintraffic / Digitraffic (CC BY 4.0) · Tree shapes adapted from Tevy’s silver birch, Norway spruce and Scots pine (CC0) · <span id="version"></span></p>
           </details>
         </div>
       </div>
     </section>
 
-    <section id="pause" class="panel">
+    <section id="pause" class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
       <div class="card small">
-        <h2>Paused</h2>
+        <h2 id="pauseTitle">Paused</h2>
         <button id="resume" class="primary">Resume</button>
         <div class="pause-quick">
           <button id="passportBtn">Passport <b id="passportCount">0/0</b></button>
@@ -221,7 +224,7 @@
       </div>
     </section>
 
-    <section id="passport" class="panel" aria-labelledby="passportTitle">
+    <section id="passport" class="panel" role="dialog" aria-modal="true" aria-labelledby="passportTitle">
       <div class="card wide">
         <div class="card-head">
           <h2 id="passportTitle">Tampere passport</h2>
@@ -244,14 +247,14 @@
           </div>
           <div class="map-actions">
             <button id="mapKind" class="quiet">Sketchbook</button>
-            <button id="mapClose">Close</button>
+            <button id="mapClose" aria-label="Close map">Close</button>
             <button id="mapHome" hidden>Back to start</button>
             <a id="mapHalki" class="halki-link" hidden>Halki <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="map-explore">
           <div class="map-search">
-            <input id="mapSearch" type="search" placeholder="Search places, buildings, streets" autocomplete="off" aria-label="Search the map" />
+            <input id="mapSearch" type="search" placeholder="Search the map" autocomplete="off" aria-label="Search the map" />
             <ul id="mapResults" class="map-results" role="listbox" aria-label="Search results" tabindex="-1"></ul>
           </div>
           <details id="layerPicker" class="layer-picker">
@@ -270,7 +273,7 @@
         </div>
         <div id="mapCard" class="map-card" hidden>
           <div id="mapCardBody"></div>
-          <div class="map-card-actions"><button id="mapDrive" class="primary">Drive from here</button><button id="mapCardClose" class="quiet">Close</button></div>
+          <div class="map-card-actions"><button id="mapDrive" class="primary">Drive from here</button><button id="mapCardClose" class="quiet">Close details</button></div>
         </div>
         <div class="map-tools" aria-label="Map controls">
           <button id="mapIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
@@ -289,7 +292,7 @@
       </div>
     </section>
 
-    <section id="postcard" class="panel" aria-label="Postcard">
+    <section id="postcard" class="panel" role="dialog" aria-modal="true" aria-label="Postcard">
       <div class="card wide postcard-card">
         <img id="postcardImg" alt="Postcard of the current view" />
         <div class="row">
@@ -301,10 +304,10 @@
     </section>
 
     <section id="modePanel" class="panel" aria-live="polite">
-      <div class="card wide mode-sheet"><div id="modeBody"></div></div>
+      <div class="card wide mode-sheet"><p class="status">Trial · Scores and times reset on refresh.</p><div id="modeBody"></div></div>
     </section>
 
-    <div id="veil" class="veil"><div><p id="veilText" aria-live="polite"></p><div id="travelRecovery" hidden>
+    <div id="veil" class="veil" inert><div><p id="veilText" aria-live="polite"></p><div id="travelRecovery" hidden>
       <button id="travelRetry">Try again</button><button id="travelCancel">Stay here</button>
     </div></div></div>
 
