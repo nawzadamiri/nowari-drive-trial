@@ -24,7 +24,7 @@
     throw new Error('the trial could not be kept apart from the live game');
   }
   const game = document.createElement('script');
-  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-DcR7wLEh.js";
+  game.type = 'module'; game.crossOrigin = ''; game.src = "/nowari-drive-trial/assets/index-Ca1JIsCS.js";
   // (once the page is read, as the game's own deferred script was run: it looks for the page's elements at once)
   document.addEventListener('DOMContentLoaded', () => document.head.append(game));
 })();</script>
@@ -39,7 +39,7 @@
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/rolldown-runtime-DK3Fl9T5.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/three.core-BF58tRDi.js">
     <link rel="modulepreload" crossorigin href="/nowari-drive-trial/assets/preload-helper-DTlKRVuI.js">
-    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-Ci_HEwgT.css">
+    <link rel="stylesheet" crossorigin href="/nowari-drive-trial/assets/index-CaHZPS2z.css">
   </head>
   <!-- Halki's own entrance to the site: the head above is its own. Its body, and the game's code, are the front page's
        (index.html), put here by vite.config.ts (src/pages.ts ownPage), so the pages never differ in what the game looks
@@ -56,15 +56,17 @@
       </div>
     </header>
 
-    <div id="goal" class="hud goal" hidden role="status" aria-live="polite">
-      <div class="goal-text"><b id="goalTitle"></b><span id="goalDetail"></span></div>
-      <span id="goalClock" class="goal-clock"></span>
-      <button id="goalAct" hidden></button>
-    </div>
+    <div class="guidance">
+      <div id="goal" class="hud goal" hidden role="status" aria-live="polite">
+        <div class="goal-text"><b id="goalTitle"></b><span id="goalDetail"></span></div>
+        <span id="goalClock" class="goal-clock"></span>
+        <button id="goalAct" hidden></button>
+      </div>
 
-    <button id="guide" class="hud guide hidden" title="Next place (N)">
-      <span id="guideArrow" class="arrow" aria-hidden="true">↑</span><span id="guideLabel"></span>
-    </button>
+      <button id="guide" class="hud guide hidden" title="Next place (N)">
+        <span id="guideArrow" class="arrow" aria-hidden="true">↑</span><span id="guideLabel"></span>
+      </button>
+    </div>
 
     <div class="hud dash">
       <canvas id="minimap" aria-label="Minimap"></canvas>
@@ -115,8 +117,8 @@
           <div class="start-modes" role="group" aria-label="Ways to play">
             <button id="playBack" class="start-back" disabled>‹ Back</button>
             <button id="start" class="mode-card journey" disabled><b>Journey</b><span>Bring the city sketchbook to life with watercolour and collect passport stamps as you travel.</span></button>
-            <button id="shortOuting" class="mode-card outing" aria-label="First outing to Tampere Cathedral" disabled hidden><b>First outing</b></button>
-            <button id="hervantaOuting" class="mode-card outing" aria-label="Hervanta outing to Hervanta Church" disabled hidden><b>Hervanta outing</b></button>
+            <button id="shortOuting" class="mode-card outing" aria-label="First outing to Tampere Cathedral" disabled hidden><b>First outing</b><span>Tampere Cathedral</span></button>
+            <button id="hervantaOuting" class="mode-card outing" aria-label="Hervanta outing to Hervanta Church" disabled hidden><b>Hervanta outing</b><span>Hervanta Church</span></button>
             <div class="map-search start-at">
               <input id="startAt" type="search" placeholder="Or start at an address or place…" autocomplete="off" aria-label="Start the Journey at an address or place" disabled />
               <ul id="startResults" class="map-results" role="listbox" aria-label="Places to start at"></ul>
